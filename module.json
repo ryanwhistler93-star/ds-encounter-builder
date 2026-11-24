@@ -1,0 +1,50 @@
+{
+  "id": "ds-encounter-builder",
+  "title": "DS: Encounter Builder",
+  "description": "Encounter, monster, animal and retainer builders for the Draw Steel system, using the Draw Steel: Monsters rules. Based on OmerCora's Draw Steel - Encounter Builder.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.360"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "draw-steel",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.9.0",
+          "verified": "1.2"
+        }
+      }
+    ]
+  },
+  "authors": [
+    {
+      "name": "ryanwhistler93-star",
+      "url": "https://github.com/ryanwhistler93-star"
+    },
+    {
+      "name": "OmerCora (original module)",
+      "url": "https://www.coraomer.com"
+    }
+  ],
+  "url": "https://github.com/ryanwhistler93-star/ds-encounter-builder",
+  "manifest": "https://github.com/ryanwhistler93-star/ds-encounter-builder/releases/latest/download/module.json",
+  "download": "https://github.com/ryanwhistler93-star/ds-encounter-builder/releases/latest/download/ds-encounter-builder.zip",
+  "bugs": "https://github.com/ryanwhistler93-star/ds-encounter-builder/issues",
+  "esmodules": [
+    "src/module.mjs"
+  ],
+  "styles": [
+    "styles/encounter-builder.css",
+    "styles/homebrew.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

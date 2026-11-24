@@ -1,0 +1,122 @@
+{{!-- Retainer Builder – source, mentor, level and choices (left), preview (right) --}}
+<div class="dshomebrew-wizard">
+  <div class="dshomebrew-wizard-body">
+    <div class="dshomebrew-input-panel">
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Source"}}</h3>
+        <div class="dshomebrew-ability-actions">
+          <button type="button" class="dshomebrew-btn-ability {{#if isOfficial}}active{{/if}}" data-action="setMode" data-mode="official">
+            <i class="fa-solid fa-book"></i> {{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Official"}}
+          </button>
+          <button type="button" class="dshomebrew-btn-ability {{#if isCustom}}active{{/if}}" data-action="setMode" data-mode="custom">
+            <i class="fa-solid fa-dragon"></i> {{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Custom"}}
+          </button>
+        </div>
+        <p class="dshomebrew-hint">{{#if isOfficial}}{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.OfficialHint"}}{{else}}{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.CustomHint"}}{{/if}}</p>
+        {{#if isCustom}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Search"}}</label>
+          <input type="text" name="search" value="{{st.search}}" placeholder="griffon">
+        </div>
+        {{/if}}
+        <div class="dshomebrew-field">
+          <label>{{#if isOfficial}}{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Retainer"}}{{else}}{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Monster"}}{{/if}}</label>
+          <select name="source">
+            <option value="">—</option>
+            {{#each sources}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </div>
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Mentor"}}</h3>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field">
+            <label>{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Hero"}}</label>
+            <select name="mentor">
+              <option value="">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.NoMentor"}}</option>
+              {{#each heroes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} (level {{level}})</option>{{/each}}
+            </select>
+          </div>
+          {{#if levelOptions.length}}
+          <div class="dshomebrew-field dshomebrew-field-sm">
+            <label>{{localize "DSENCOUNTER.Homebrew.Field.Level"}}</label>
+            <select name="target">{{#each levelOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select>
+          </div>
+          {{/if}}
+        </div>
+        {{#if mentorBelow}}<p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.MentorBelow"}}</p>{{/if}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Name"}}</label>
+          <input type="text" name="name" value="{{st.name}}" placeholder="{{preview.name}}">
+        </div>
+      </section>
+
+      {{#if error}}<div class="dshomebrew-import-error"><i class="fa-solid fa-circle-xmark"></i> {{error}}</div>{{/if}}
+
+      {{#if rows.length}}
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Advancement"}} ({{start}} → {{target}})</h3>
+        {{#each charChoices}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.CharPick" level=level max=max}}</label>
+          {{#if options.length}}
+          <select data-char-level="{{level}}">{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          {{else}}<em>{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.AllMaxed"}}</em>{{/if}}
+        </div>
+        {{/each}}
+        {{#each abilityChoices}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.AbilityPick" level=level}}</label>
+          <select data-ability-level="{{level}}">{{#each choices}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}{{#if isRole}} (role){{/if}}</option>{{/each}}</select>
+        </div>
+        {{/each}}
+        <ul class="dshomebrew-adv-rows">
+          {{#each rows}}<li><b>{{level}}</b> {{text}}</li>{{/each}}
+        </ul>
+      </section>
+      {{/if}}
+    </div>
+
+    <div class="dshomebrew-preview-panel">
+      {{#if preview}}
+      <div class="dshomebrew-statblock">
+        <div class="dshomebrew-sb-header">
+          <div class="dshomebrew-sb-name">{{preview.name}}</div>
+          <div class="dshomebrew-sb-subtitle">Level {{target}} {{preview.role}} Retainer</div>
+        </div>
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-import-stats">
+          <span><b>Stamina</b> {{preview.stamina}}</span>
+          <span><b>Recoveries</b> 6 ({{preview.recoveryValue}})</span>
+          <span><b>Free Strike</b> {{preview.freeStrike}}</span>
+        </div>
+        <div class="dshomebrew-sb-chars">
+          {{#each preview.chars}}<div class="dshomebrew-sb-char"><span class="dshomebrew-sb-char-label">{{abbrev}}</span><span class="dshomebrew-sb-char-value">{{value}}</span></div>{{/each}}
+        </div>
+        <div class="dshomebrew-sb-divider"></div>
+        {{#if preview.signature}}<div class="dshomebrew-sb-ability-meta"><i class="fa-solid fa-star"></i> {{preview.signature}}</div>{{/if}}
+        <div class="dshomebrew-sb-feature-group">
+          {{#each preview.abilities}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">{{this}}</span></div>{{/each}}
+        </div>
+      </div>
+      {{#if notes.length}}
+      <div class="dshomebrew-import-notes">
+        <div class="dshomebrew-sb-group-label"><i class="fa-solid fa-book"></i> {{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Changes"}}</div>
+        <ul>{{#each notes}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+      {{/if}}
+      {{else}}
+      <p class="dshomebrew-sb-placeholder">{{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Empty"}}</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <footer class="dshomebrew-wizard-footer">
+    <div class="dshomebrew-spacer"></div>
+    <button type="button" class="dshomebrew-btn-create" data-action="createRetainer" {{#unless preview}}disabled{{/unless}}>
+      <i class="fa-solid fa-plus"></i> {{localize "DSENCOUNTER.Homebrew.RetainerBuilder.Create"}}
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,122 @@
+{{!-- Animal Builder – base stat block + animal traits (left), preview (right) --}}
+<div class="dshomebrew-wizard">
+  <div class="dshomebrew-wizard-body">
+    <div class="dshomebrew-input-panel">
+
+      {{#if packMissing}}
+      <div class="dshomebrew-import-error"><i class="fa-solid fa-circle-xmark"></i> {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.PackMissing"}}</div>
+      {{/if}}
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Start"}}</h3>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Preset"}}</label>
+          <select name="preset">
+            <option value="">{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.NoPreset"}}</option>
+            {{#each presetOptions}}<option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}} ({{notation}})</option>{{/each}}
+          </select>
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field">
+            <label>{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Base"}}</label>
+            <select name="base">
+              {{#each baseOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}} {{#if missing}}disabled{{/if}}>{{name}} ({{hint}})</option>{{/each}}
+            </select>
+          </div>
+          <div class="dshomebrew-field dshomebrew-field-sm">
+            <label>{{localize "DSENCOUNTER.Homebrew.Field.Level"}}</label>
+            <select name="level">{{#each levelOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select>
+          </div>
+        </div>
+        <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.LevelHint" level=baseLevel}}</p>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Name"}}</label>
+          <input type="text" name="name" value="{{st.name}}" placeholder="Dire Wolf">
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Description"}}</label>
+          <textarea name="description" rows="2">{{st.description}}</textarea>
+        </div>
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">
+          {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Traits"}}
+          <span class="dshomebrew-points {{#if overBudget}}over{{/if}}">{{points}} / {{freePoints}} {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Points"}}</span>
+        </h3>
+        <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.TraitHint"}}</p>
+        {{#each groups}}
+        <div class="dshomebrew-trait-group">
+          <div class="dshomebrew-sb-group-label">{{label}}</div>
+          {{#each traits}}
+          <div class="dshomebrew-trait-row {{#if picked}}picked{{/if}}" data-trait="{{dsid}}" title="{{tooltip}}">
+            <label class="dshomebrew-trait-main">
+              <input type="checkbox" data-pick {{#if picked}}checked{{/if}}>
+              <span class="dshomebrew-trait-name">{{name}}</span>
+              <span class="dshomebrew-trait-cost">{{cost}} pt{{#if (gt cost 1)}}s{{/if}}</span>
+              {{#if missing}}<i class="fa-solid fa-triangle-exclamation" title="Not found in the compendium"></i>{{/if}}
+            </label>
+            {{#if picked}}
+            <span class="dshomebrew-trait-extras">
+              {{#if multi}}<select data-count><option value="1" {{#if (eq count 1)}}selected{{/if}}>×1</option><option value="2" {{#if (eq count 2)}}selected{{/if}}>×2</option></select>{{/if}}
+              {{#if upgrade}}<label><input type="checkbox" data-upgrade {{#if upgradeOn}}checked{{/if}}> {{upgrade.label}} (+{{upgrade.cost}})</label>{{/if}}
+              {{#if options}}<select data-option>{{#each optionChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
+            </span>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+      </section>
+    </div>
+
+    <div class="dshomebrew-preview-panel">
+      {{#if preview}}
+      <div class="dshomebrew-statblock">
+        <div class="dshomebrew-sb-header">
+          <div class="dshomebrew-sb-name">{{preview.name}}</div>
+          <div class="dshomebrew-sb-subtitle">{{preview.subtitle}}</div>
+          <div class="dshomebrew-sb-keywords">{{notation}}</div>
+        </div>
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-import-stats">
+          <span><b>EV</b> {{ev}}{{#if overBudget}} <small>(+2 per trait point over {{freePoints}})</small>{{/if}}</span>
+          <span><b>Stamina</b> {{preview.stamina}}</span>
+          <span><b>Size</b> {{preview.size}}</span>
+          <span><b>Speed</b> {{preview.speed}}</span>
+          <span><b>Stability</b> {{preview.stability}}</span>
+          <span><b>Free Strike</b> {{preview.freeStrike}}</span>
+          {{#if preview.movement}}<span><b>Movement</b> {{preview.movement}}</span>{{/if}}
+          {{#if preview.immunity}}<span><b>Immunity</b> {{preview.immunity}}</span>{{/if}}
+        </div>
+        <div class="dshomebrew-sb-chars">
+          {{#each preview.chars}}<div class="dshomebrew-sb-char"><span class="dshomebrew-sb-char-label">{{abbrev}}</span><span class="dshomebrew-sb-char-value">{{value}}</span></div>{{/each}}
+        </div>
+        {{#if preview.signature}}<div class="dshomebrew-sb-ability-meta"><i class="fa-solid fa-star"></i> {{preview.signature}}{{#if preview.damage}} · {{preview.damage}} damage{{/if}}</div>{{/if}}
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-sb-feature-group">
+          {{#each preview.items}}
+          <div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">{{#if added}}<i class="fa-solid fa-plus"></i>{{else}}<i class="fa-solid fa-scroll"></i>{{/if}} {{name}}</span> <small>{{type}}</small></div>
+          {{/each}}
+        </div>
+      </div>
+      {{#if levelNotes.length}}
+      <div class="dshomebrew-import-notes">
+        <div class="dshomebrew-sb-group-label"><i class="fa-solid fa-arrows-up-down"></i> {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Relevelled"}}</div>
+        <ul>{{#each levelNotes}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+      {{/if}}
+      <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.AnimalBuilder.PreviewHint"}}</p>
+      {{/if}}
+      {{#each errors}}<div class="dshomebrew-import-error">{{this}}</div>{{/each}}
+    </div>
+  </div>
+
+  <footer class="dshomebrew-wizard-footer">
+    <button type="button" class="dshomebrew-btn-nav" data-action="clearTraits"><i class="fa-solid fa-eraser"></i> {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Clear"}}</button>
+    <div class="dshomebrew-spacer"></div>
+    <button type="button" class="dshomebrew-btn-create" data-action="createAnimal" {{#if errors.length}}disabled{{/if}}>
+      <i class="fa-solid fa-plus"></i> {{localize "DSENCOUNTER.Homebrew.AnimalBuilder.Create"}}
+    </button>
+  </footer>
+</div>
