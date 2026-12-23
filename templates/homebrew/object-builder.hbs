@@ -1,0 +1,285 @@
+{{!-- Object Builder – dynamic terrain objects --}}
+<div class="dshomebrew-wizard">
+  <div class="dshomebrew-wizard-body">
+    <div class="dshomebrew-input-panel">
+
+      <section class="dshomebrew-section">
+        <div class="dshomebrew-ability-actions">
+          <button type="button" class="dshomebrew-btn-ability {{#if isCustom}}active{{/if}}" data-action="setMode" data-mode="custom">
+            <i class="fa-solid fa-hammer"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Custom"}}
+          </button>
+          <button type="button" class="dshomebrew-btn-ability {{#if isOfficial}}active{{/if}}" data-action="setMode" data-mode="official">
+            <i class="fa-solid fa-book"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Official"}}
+          </button>
+        </div>
+        {{#if packMissing}}<div class="dshomebrew-import-error">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.PackMissing"}}</div>{{/if}}
+      </section>
+
+      {{#if isOfficial}}
+      {{!-- ── Official object + upgrades ─────────────────────────── --}}
+      <section class="dshomebrew-section">
+        <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.OfficialHint"}}</p>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Object"}}</label>
+          <select name="official">
+            <option value="">—</option>
+            {{#each officialGroups}}
+            <optgroup label="{{label}}">{{#each objects}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>
+            {{/each}}
+          </select>
+        </div>
+        {{#if preview}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Name"}}</label>
+          <input type="text" name="officialName" value="{{officialName}}" placeholder="{{preview.name}}">
+        </div>
+        {{/if}}
+      </section>
+      {{#if officialUpgrades.length}}
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Upgrades"}}</h3>
+        {{#each officialUpgrades}}
+        <label class="dshomebrew-upgrade-row {{#if on}}picked{{/if}}">
+          <input type="checkbox" data-upgrade-id="{{id}}" {{#if on}}checked{{/if}}>
+          <span><b>{{name}}</b>{{#if ev}} (+{{ev}} EV){{/if}}<br><small>{{text}}</small></span>
+        </label>
+        {{/each}}
+      </section>
+      {{/if}}
+
+      {{else}}
+      {{!-- ── Custom design ──────────────────────────────────────── --}}
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Basics"}}</h3>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Name"}}</label>
+          <input type="text" data-path="name" value="{{d.name}}" placeholder="Scything Blade">
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Category"}}</label>
+            <select data-path="category">{{#each categoryOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.Field.Role"}}</label>
+            <select data-path="role">{{#each roleOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>{{localize "DSENCOUNTER.Homebrew.Field.Level"}}</label>
+            <select data-path="level">{{#each levelOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></div>
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Weight"}}</label>
+          <select data-path="weight">{{#each weightOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <p class="dshomebrew-hint">{{weightHint}}</p>
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.Field.Description"}}</label>
+          <textarea data-path="description" rows="2" placeholder="A blade swings out of the wall when the floor stone is pressed.">{{d.description}}</textarea>
+        </div>
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Stats"}}</h3>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>EV</label>
+            <input type="number" min="0" data-path="ev" value="{{d.ev}}"></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.EVArea"}}</label>
+            <input type="text" data-path="area" value="{{d.area}}" placeholder="10 × 10 patch"></div>
+          <button type="button" class="dshomebrew-btn-suggest" data-action="useSuggested" data-what="ev" title="{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.UseSuggested"}}">{{suggest.ev}}</button>
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>{{localize "DSENCOUNTER.Homebrew.Preview.Stamina"}}</label>
+            <input type="number" min="0" data-path="stamina" value="{{d.stamina}}"></div>
+          <label class="dshomebrew-check"><input type="checkbox" data-path="squareStamina" {{#if d.squareStamina}}checked{{/if}}> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.PerSquare"}}</label>
+          <button type="button" class="dshomebrew-btn-suggest" data-action="useSuggested" data-what="stamina" title="{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.UseSuggested"}}">{{suggest.stamina}}</button>
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>{{localize "DSENCOUNTER.Homebrew.Field.Size"}}</label>
+            <input type="number" min="1" data-path="sizeValue" value="{{d.sizeValue}}"></div>
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>&nbsp;</label>
+            <select data-path="sizeLetter">{{#each sizeLetterOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.SizeText"}}</label>
+            <input type="text" data-path="sizeText" value="{{d.sizeText}}" placeholder="One or more squares of difficult terrain"></div>
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Typical"}}</label>
+            <input type="text" data-path="typical" value="{{d.typical}}" placeholder="2 × 2-square area"></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Direction"}}</label>
+            <input type="text" data-path="direction" value="{{d.direction}}" placeholder="Faces one side of the corridor"></div>
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Immunity"}}</label>
+          <div class="dshomebrew-immunity-grid">
+            <span>All <input type="number" min="0" data-path="immunityAll" value="{{d.immunityAll}}"></span>
+            {{#each immunityRows}}<span>{{label}} <input type="number" min="0" data-path="immunities.{{key}}" value="{{value}}"></span>{{/each}}
+          </div>
+          <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.ImmunityHint"}}</p>
+        </div>
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Behaviour"}}</h3>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Deactivate"}}</label>
+          <textarea data-path="deactivate" rows="2" placeholder="As a maneuver, an adjacent creature can make an Agility test...">{{d.deactivate}}</textarea>
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Activate"}}</label>
+          <textarea data-path="activate" rows="2" placeholder="A creature enters the trap's area without shifting.">{{d.activate}}</textarea>
+        </div>
+        {{#unless a.enabled}}
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Effect"}}</label>
+          <textarea data-path="activateEffect" rows="2" placeholder="A creature takes 1 damage per square they enter.">{{d.activateEffect}}</textarea>
+        </div>
+        {{/unless}}
+        <label class="dshomebrew-check"><input type="checkbox" data-path="hidden" {{#if d.hidden}}checked{{/if}}> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Hidden"}}</label>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Allied"}}</label>
+          <textarea data-path="alliedAwareness" rows="2" placeholder="Allies who know the trap can move through it without triggering it.">{{d.alliedAwareness}}</textarea>
+        </div>
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">
+          <label class="dshomebrew-check"><input type="checkbox" data-path="ability.enabled" {{#if a.enabled}}checked{{/if}}> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Ability"}}</label>
+        </h3>
+        {{#if a.enabled}}
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.Field.Name"}}</label>
+            <input type="text" data-path="ability.name" value="{{a.name}}" placeholder="Scything Blade"></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Type"}}</label>
+            <select data-path="ability.type">{{#each abilityTypeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+        </div>
+        <div class="dshomebrew-keyword-row">
+          {{#each keywordChecks}}<label><input type="checkbox" data-keyword="{{key}}" {{#if checked}}checked{{/if}}> {{label}}</label>{{/each}}
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Distance"}}</label>
+            <select data-path="ability.distanceType">{{#each distanceOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+          <div class="dshomebrew-field dshomebrew-field-sm"><label>#</label><input type="number" min="0" data-path="ability.distancePrimary" value="{{a.distancePrimary}}"></div>
+          {{#if distanceNeedsSecond}}<div class="dshomebrew-field dshomebrew-field-sm"><label>{{#if distanceNeedsThird}}×{{else}}within{{/if}}</label><input type="number" min="0" data-path="ability.distanceSecondary" value="{{a.distanceSecondary}}"></div>{{/if}}
+          {{#if distanceNeedsThird}}<div class="dshomebrew-field dshomebrew-field-sm"><label>within</label><input type="number" min="0" data-path="ability.distanceTertiary" value="{{a.distanceTertiary}}"></div>{{/if}}
+        </div>
+        <div class="dshomebrew-field-row">
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Target"}}</label>
+            <input type="text" data-path="ability.targetText" value="{{a.targetText}}" placeholder="Each creature in the area"></div>
+          <div class="dshomebrew-field"><label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Roll"}}</label>
+            <select data-path="ability.test">{{#each testOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+          {{#unless a.test}}<div class="dshomebrew-field dshomebrew-field-sm"><label>+</label><input type="number" min="0" data-path="ability.rollBonus" value="{{a.rollBonus}}"></div>{{/unless}}
+        </div>
+        <div class="dshomebrew-object-tiers">
+          <div class="dshomebrew-tier-head">
+            <span></span><span>Damage</span><span>Type</span><span>Condition</span><span>Ends</span><span>Potency</span><span>Other</span>
+          </div>
+          {{#each tierRows}}
+          <div class="dshomebrew-tier-row">
+            <b>{{label}}</b>
+            <input type="number" min="0" data-path="ability.tiers.{{i}}.damage" value="{{damage}}">
+            <select data-path="ability.tiers.{{i}}.damageType">{{#each typeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select data-path="ability.tiers.{{i}}.condition">{{#each condOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <select data-path="ability.tiers.{{i}}.end">{{#each endOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <span class="dshomebrew-potency">
+              <select data-path="ability.tiers.{{i}}.potencyChar">{{#each charOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+              {{#if potencyChar}}&lt; <input type="number" min="-1" max="6" data-path="ability.tiers.{{i}}.potencyValue" value="{{potencyValue}}">{{/if}}
+            </span>
+            <input type="text" data-path="ability.tiers.{{i}}.other" value="{{other}}" placeholder="push 2">
+          </div>
+          {{/each}}
+          <button type="button" class="dshomebrew-btn-suggest" data-action="useSuggested" data-what="damage">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.SuggestedDamage"}}: {{suggest.damage}}</button>
+        </div>
+        <div class="dshomebrew-field">
+          <label>{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.EffectAfter"}}</label>
+          <textarea data-path="ability.effectAfter" rows="2" placeholder="The trap resets at the start of the next round.">{{a.effectAfter}}</textarea>
+        </div>
+        {{/if}}
+      </section>
+
+      <section class="dshomebrew-section">
+        <h3 class="dshomebrew-section-title">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Upgrades"}}</h3>
+        <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.UpgradesHint"}}</p>
+        {{#each upgradeRows}}
+        <div class="dshomebrew-upgrade-edit">
+          <div class="dshomebrew-field-row">
+            <input type="text" data-path="upgrades.{{i}}.name" value="{{name}}" placeholder="Poisoned Edge">
+            <span>+<input type="number" min="0" data-path="upgrades.{{i}}.ev" value="{{ev}}"> EV</span>
+            <label class="dshomebrew-check"><input type="checkbox" data-path="upgrades.{{i}}.active" {{#if active}}checked{{/if}}> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Active"}}</label>
+            <button type="button" class="dshomebrew-btn-icon" data-action="removeUpgrade" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <textarea data-path="upgrades.{{i}}.description" rows="2" placeholder="Any creature damaged by the blade is also bleeding (save ends).">{{description}}</textarea>
+        </div>
+        {{/each}}
+        <button type="button" class="dshomebrew-btn-ability" data-action="addUpgrade"><i class="fa-solid fa-plus"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.AddUpgrade"}}</button>
+      </section>
+      {{/if}}
+    </div>
+
+    <div class="dshomebrew-preview-panel">
+      {{#if preview}}
+      <div class="dshomebrew-statblock">
+        <div class="dshomebrew-sb-header">
+          <div class="dshomebrew-sb-name">{{preview.name}}</div>
+          <div class="dshomebrew-sb-subtitle">{{preview.subtitle}}</div>
+        </div>
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-import-stats">
+          <span><b>EV</b> {{preview.ev}}{{#if preview.area}} per {{preview.area}}{{/if}}</span>
+          <span><b>Stamina</b> {{preview.stamina}}</span>
+          <span><b>Size</b> {{preview.size}}</span>
+          {{#if preview.immunity}}<span><b>Immunity</b> {{preview.immunity}}</span>{{/if}}
+        </div>
+        {{#if isCustom}}
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-sb-feature-group">
+          <div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">Deactivate</span><div class="dshomebrew-sb-feature-desc">{{#if d.deactivate}}{{d.deactivate}}{{else}}<em>The object can't be deactivated.</em>{{/if}}</div></div>
+          {{#if d.activate}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">Activate</span><div class="dshomebrew-sb-feature-desc">{{d.activate}}{{#if d.activateEffect}}<br><b>Effect:</b> {{d.activateEffect}}{{/if}}</div></div>{{/if}}
+          {{#if d.hidden}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">Hidden</span></div>{{/if}}
+          {{#if d.alliedAwareness}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">Allied Awareness</span><div class="dshomebrew-sb-feature-desc">{{d.alliedAwareness}}</div></div>{{/if}}
+        </div>
+        {{#if preview.tiers}}
+        <div class="dshomebrew-sb-ability">
+          <div class="dshomebrew-sb-ability-header"><span class="dshomebrew-sb-ability-name">{{#if a.name}}{{a.name}}{{else}}Activation{{/if}}</span></div>
+          <div class="dshomebrew-sb-ability-roll">{{preview.roll}}</div>
+          <div class="dshomebrew-sb-tiers">{{#each preview.tiers}}<div class="dshomebrew-sb-tier"><span class="dshomebrew-sb-tier-label">{{label}}:</span> <span>{{text}}</span></div>{{/each}}</div>
+          {{#if a.effectAfter}}<div class="dshomebrew-sb-effect-after">{{a.effectAfter}}</div>{{/if}}
+        </div>
+        {{/if}}
+        {{#if d.upgrades.length}}
+        <div class="dshomebrew-sb-group-label">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Upgrades"}}</div>
+        {{#each d.upgrades}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">{{name}} (+{{ev}} EV){{#if active}} ✓{{/if}}</span></div>{{/each}}
+        {{/if}}
+        {{else}}
+        <div class="dshomebrew-sb-divider"></div>
+        <div class="dshomebrew-sb-feature-group">
+          {{#each preview.items}}<div class="dshomebrew-sb-feature"><span class="dshomebrew-sb-feature-name">{{name}}</span> <small>{{type}}</small></div>{{/each}}
+        </div>
+        {{#if preview.upgradesOn.length}}<div class="dshomebrew-sb-group-label">Upgrades on: {{#each preview.upgradesOn}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+        {{/if}}
+      </div>
+
+      {{#if isCustom}}
+      <div class="dshomebrew-benchmarks">
+        <div class="dshomebrew-sb-group-label"><i class="fa-solid fa-scale-balanced"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Guide"}}</div>
+        <p class="dshomebrew-hint">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.GuideHint"}}</p>
+        <table><tbody>
+          <tr><td>EV</td><td>{{suggest.ev}}</td></tr>
+          <tr><td>Stamina</td><td>{{suggest.stamina}}</td></tr>
+          <tr><td>Damage</td><td>{{suggest.damage}}</td></tr>
+        </tbody></table>
+        {{#if similar.length}}
+        <div class="dshomebrew-sb-group-label">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Similar"}}</div>
+        <ul class="dshomebrew-adv-rows">{{#each similar}}<li><b>{{name}}</b> {{line}}</li>{{/each}}</ul>
+        {{/if}}
+      </div>
+      {{/if}}
+      {{else}}
+      <p class="dshomebrew-sb-placeholder">{{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Empty"}}</p>
+      {{/if}}
+      {{#each errors}}<div class="dshomebrew-import-error">{{this}}</div>{{/each}}
+    </div>
+  </div>
+
+  <footer class="dshomebrew-wizard-footer">
+    <button type="button" class="dshomebrew-btn-nav" data-action="reset"><i class="fa-solid fa-eraser"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Reset"}}</button>
+    <div class="dshomebrew-spacer"></div>
+    <button type="button" class="dshomebrew-btn-create" data-action="createObject" {{#if errors.length}}disabled{{/if}}>
+      <i class="fa-solid fa-plus"></i> {{localize "DSENCOUNTER.Homebrew.ObjectBuilder.Create"}}
+    </button>
+  </footer>
+</div>

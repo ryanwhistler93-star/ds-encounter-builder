@@ -2,7 +2,7 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/ryanwhistler93-star/ds-encounter-builder?label=Latest&color=4aa94a)](https://github.com/ryanwhistler93-star/ds-encounter-builder/releases/latest)
 
-A Foundry VTT module for the [Draw Steel](https://mcdmproductions.com) system. It gives Directors tools to build balanced encounters, plus monster, animal and retainer builders that follow the rules in *Draw Steel: Monsters*.
+A Foundry VTT module for the [Draw Steel](https://mcdmproductions.com) system. It gives Directors tools to build balanced encounters, plus monster, animal, retainer and terrain object builders that follow the rules in *Draw Steel: Monsters*.
 
 > **Based on [Draw Steel - Encounter Builder](https://github.com/OmerCora/draw-steel-encounter-builder) by OmerCora.** This is an independent continuation with its own module ID (`ds-encounter-builder`). You can have both installed, but enable only one of them in a world.
 
@@ -90,6 +90,13 @@ Uses the *Draw Steel: Monsters* retainer rules:
 
 Tests: `node --test tests/*.test.mjs`
 
+### Terrain Object Builder
+Makes dynamic terrain (traps, hazards, fortifications, mechanisms, power fixtures, siege engines and supernatural relics) as Draw Steel object actors:
+- **Official object:** copy any of the 35 terrain objects from *Draw Steel: Monsters*, rename it, and tick the upgrades you want. Their EV is added automatically, and the rest stay on the sheet's Effects tab to switch on later
+- **Design your own:** category, role, level, EV (including per-area EV for hazards), Stamina (including per square), size or area, immunities, Deactivate and Activate text, Hidden, Allied Awareness, an ability with a power roll or a test the target makes (damage, conditions with potency, other effects per tier), and your own upgrades with EV costs
+- **Suggested numbers:** the book gives terrain objects as finished stat blocks rather than a formula, so the builder suggests EV, Stamina and damage taken from the official objects. Siege engines and relics follow the monster formulas (the catapult's EV 10 and 5/9/12 damage, for example). Small traps hit for about half. It also lists similar official objects to compare against
+- Objects go in a "Homebrew Objects" folder
+
 ## Installation
 
 In Foundry's **Install Module** dialog, paste this manifest URL:
@@ -104,8 +111,8 @@ Or download `ds-encounter-builder.zip` from the [latest release](https://github.
 
 | | Version |
 |---|---|
-| **Foundry VTT** | v13+ (verified 13.351) |
-| **Draw Steel System** | v0.9.0+ (verified 1.2) |
+| **Foundry VTT** | v13+ (verified 14.360) |
+| **Draw Steel System** | v1.0+ (checked against 1.3) |
 
 ## License
 

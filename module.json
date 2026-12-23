@@ -1,8 +1,8 @@
 {
   "id": "ds-encounter-builder",
   "title": "DS: Encounter Builder",
-  "description": "Encounter, monster, animal and retainer builders for the Draw Steel system, using the Draw Steel: Monsters rules. Based on OmerCora's Draw Steel - Encounter Builder.",
-  "version": "1.0.0",
+  "description": "Encounter, monster, animal, retainer and terrain object builders for the Draw Steel system, using the Draw Steel: Monsters rules. Based on OmerCora's Draw Steel - Encounter Builder.",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14.360"
@@ -14,7 +14,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "0.9.0",
-          "verified": "1.2"
+          "verified": "1.3"
         }
       }
     ]

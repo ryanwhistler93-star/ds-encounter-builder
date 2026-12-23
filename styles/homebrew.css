@@ -1135,3 +1135,77 @@
 }
 .dshomebrew-adv-rows li { padding: 2px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.15); }
 .dshomebrew-adv-rows b { display: inline-block; width: 22px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TERRAIN OBJECT BUILDER
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.dshomebrew-btn-suggest {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: auto;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.dshomebrew-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.dshomebrew-immunity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 4px 8px;
+  font-size: 12px;
+}
+.dshomebrew-immunity-grid span { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.dshomebrew-immunity-grid input { width: 44px; height: 22px; }
+
+.dshomebrew-keyword-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 4px 0;
+  font-size: 12px;
+}
+.dshomebrew-keyword-row label { display: flex; align-items: center; gap: 3px; }
+
+.dshomebrew-object-tiers { margin: 6px 0; font-size: 12px; }
+.dshomebrew-tier-head,
+.dshomebrew-tier-row {
+  display: grid;
+  grid-template-columns: 42px 52px 1fr 1fr 1fr 1.1fr 1.2fr;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.dshomebrew-tier-head { font-size: 10px; opacity: 0.7; text-transform: uppercase; }
+.dshomebrew-tier-row input, .dshomebrew-tier-row select { height: 24px; min-width: 0; font-size: 12px; }
+.dshomebrew-potency { display: flex; align-items: center; gap: 2px; }
+.dshomebrew-potency input { width: 34px; }
+
+.dshomebrew-upgrade-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-weight: normal;
+}
+.dshomebrew-upgrade-row.picked { background: rgba(46, 134, 193, 0.1); }
+
+.dshomebrew-upgrade-edit {
+  border-left: 3px solid rgba(46, 134, 193, 0.4);
+  padding: 4px 0 4px 8px;
+  margin-bottom: 6px;
+}
+.dshomebrew-upgrade-edit input[type="number"] { width: 44px; }
+.dshomebrew-upgrade-edit textarea { width: 100%; margin-top: 4px; }
+.dshomebrew-btn-icon { flex: 0 0 auto; width: 28px; height: 26px; padding: 0; }

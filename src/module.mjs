@@ -8,6 +8,7 @@ import { EncounterBuilderApp } from "./encounter/encounter-app.mjs";
 import { HomebrewApp } from "./homebrew/homebrew-app.mjs";
 import { AnimalBuilderApp } from "./homebrew/animal-builder.mjs";
 import { RetainerBuilderApp } from "./homebrew/retainer-builder.mjs";
+import { ObjectBuilderApp } from "./homebrew/object-builder.mjs";
 import { invalidateMonsterIndex, preloadMonsterIndex } from "./encounter/monster-browser.mjs";
 
 const log = (...args) => console.log(`${MODULE_ID} |`, ...args);
@@ -85,6 +86,7 @@ Hooks.once("init", () => {
     `modules/${MODULE_ID}/templates/homebrew/ability-wizard.hbs`,
     `modules/${MODULE_ID}/templates/homebrew/animal-builder.hbs`,
     `modules/${MODULE_ID}/templates/homebrew/retainer-builder.hbs`,
+    `modules/${MODULE_ID}/templates/homebrew/object-builder.hbs`,
     `modules/${MODULE_ID}/templates/homebrew/partials/ability-editor.hbs`,
     `modules/${MODULE_ID}/templates/homebrew/partials/potency-tier.hbs`,
   ]);
@@ -121,7 +123,7 @@ Hooks.once("ready", () => {
   if (!_systemValid) return;
 
   // Public API
-  game.modules.get(MODULE_ID).api = { EncounterBuilderApp, HomebrewApp, AnimalBuilderApp, RetainerBuilderApp };
+  game.modules.get(MODULE_ID).api = { EncounterBuilderApp, HomebrewApp, AnimalBuilderApp, RetainerBuilderApp, ObjectBuilderApp };
 
   // Pre-warm monster index in the background so the first open is instant
   preloadMonsterIndex();
